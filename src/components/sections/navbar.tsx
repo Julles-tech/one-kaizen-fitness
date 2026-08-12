@@ -46,19 +46,19 @@ export function Navbar() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
           scrolled || open
-            ? "bg-void/90 backdrop-blur-md border-b border-line py-3"
-            : "bg-transparent py-5"
+            ? "bg-void/90 backdrop-blur-md border-b border-line py-4"
+            : "bg-transparent py-6"
         )}
       >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-          <Link href="/" className="focus-ring flex items-center gap-2.5 shrink-0">
+          <Link href="/" className="focus-ring flex items-center gap-3 shrink-0">
             <Image
               src="/images/logo-icon.png"
               alt=""
-              width={40}
-              height={40}
+              width={48}
+              height={48}
               priority
-              className="h-9 w-9 drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
+              className="h-12 w-12 drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
             />
             <Image
               src="/images/logo-wordmark.png"
@@ -66,7 +66,7 @@ export function Navbar() {
               width={633}
               height={207}
               priority
-              className="h-8 w-auto drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
+              className="h-10 w-auto drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
             />
           </Link>
 

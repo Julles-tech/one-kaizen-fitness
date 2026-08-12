@@ -18,7 +18,7 @@ export function Hero() {
   const t = reduced ? { duration: 0 } : undefined;
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-void pt-24 pb-16 sm:pt-28">
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-void pt-28 pb-16 sm:pt-32">
       {/* Angular texture backdrop */}
       <div
         aria-hidden
