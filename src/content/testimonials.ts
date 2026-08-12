@@ -1,6 +1,15 @@
 // PLACEHOLDER content — replace names, quotes, and photos with real member
-// stories once collected. Video testimonials: set `videoUrl` once footage is
-// uploaded to /public/videos; until then the card shows a "coming soon" state.
+// stories once collected.
+//
+// Video testimonials: set `videoUrl` to the testimonial's public Facebook
+// Reel or Video permalink, e.g.:
+//   https://www.facebook.com/reel/1234567890123456
+//   https://www.facebook.com/onekaizenfitnessgz/videos/1234567890123456/
+// It's embedded via Facebook's video plugin (no app id needed) and only
+// loads when a visitor clicks play. The Reel/video MUST be set to Public
+// on Facebook — private or restricted ones show a "watch on Facebook"
+// prompt inside the player instead of playing, which is a Facebook-side
+// limitation. Leave `videoUrl` unset to keep the "coming soon" state.
 
 export type Testimonial = {
   name: string;
