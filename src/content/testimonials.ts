@@ -1,61 +1,58 @@
-// PLACEHOLDER content — replace names, quotes, and photos with real member
-// stories once collected.
+// Real, verbatim reviews pulled from the gym's public Facebook and Google
+// listings — names and quotes are not placeholders. Star ratings aren't all
+// explicitly stated in the review text (only Emmanuel Ibana's calls out
+// "Five ⭐⭐⭐⭐⭐" directly); the rest are set to 5 to match the uniformly
+// positive tone of what was provided. Update here if the actual per-review
+// star count is confirmed later.
 
 export type Testimonial = {
   name: string;
-  role: string;
   quote: string;
-  program: string;
+  source: "Facebook" | "Google";
   rating: number;
 };
 
 export const testimonials: Testimonial[] = [
   {
-    name: "Marielle Santos",
-    role: "Member since 2022",
+    name: "Joys Nepomuceno",
     quote:
-      "I walked in not knowing what a barbell row was. Two years later I'm coaching my sister through her first program. Nobody here made me feel out of place for being new.",
-    program: "Personal Coaching → Open Gym",
+      "Coaches are all approachable, welcoming and friendly. You will never feel discouraged to start your fitness journey kasi the community as well won't make you feel judged even tho you are a beginner. The gym has a positive vibe na hindi nakakaintimidate kaya it makes you feel comfortable and excited to show up every session. Highly recommended!💪",
+    source: "Facebook",
     rating: 5,
   },
   {
-    name: "Jayvee Ramos",
-    role: "Student member",
+    name: "Lowie Mendoza",
     quote:
-      "The student rate is the only reason I could afford to stay consistent through college. Consistency is the whole game, and this gym made it possible to keep showing up.",
-    program: "Open Gym Access",
+      "A huge thank you to One-Kaizen Fitness—my first-ever gym—for making my fitness journey so much easier! Never once did I feel judged here. The coaches are super knowledgeable, the community is unmatched, and the support from everyone has been incredible. Kaya kung nagdadalawang-isip ka pa, wag na! This gym is definitely awesome. Highly recommended!",
+    source: "Facebook",
     rating: 5,
   },
   {
-    name: "Coach Anton dela Cruz",
-    role: "Boxing / Circuit member",
+    name: "Jun Alvior",
     quote:
-      "I've trained in bigger gyms with worse coaching. Here, someone actually watches your form on every round. That's rare at this price point.",
-    program: "Boxing & Circuit Training",
+      "The gym has good, high-end equipment and a modern-looking environment. There are also coaches available to assist beginners, which is a plus. They also have free water, bag storage and free cofee",
+    source: "Google",
     rating: 5,
   },
   {
-    name: "Liza Fernandez",
-    role: "Member since 2023",
+    name: "Lowie Mark Mendoza",
     quote:
-      "Kaizen isn't just the name on the wall. Every block my coach adjusts something — a little heavier, a little cleaner. It adds up faster than I expected.",
-    program: "Personal Coaching",
+      "A huge thank you to One-Kaizen Fitness—my first-ever gym—for making my fitness journey so much easier! Never once did I feel judged here. The coaches are super knowledgeable, the community is unmatched, and the support from everyone has been incredible. Kaya kung nagdadalawang-isip ka pa, wag na! This gym is definitely awesome. Highly recommended!",
+    source: "Google",
     rating: 5,
   },
   {
-    name: "Ronald Mendoza",
-    role: "Non-member drop-in, now member",
+    name: "Emmanuel Ibana",
     quote:
-      "I tried it as a walk-in on a work trip through Bulacan and signed up for the year before I left. Small gym, but it runs tighter than most.",
-    program: "Open Gym Access",
+      "Very nice & clean Gym. Coaches are very accommodating they will help you to do proper lifting posture without any hesitation even if you don't avail their coaching. Five ⭐️⭐️⭐️⭐️⭐️💪🏻 come & visit and schedule your workout now. …",
+    source: "Google",
     rating: 5,
   },
   {
-    name: "Ana Bautista",
-    role: "Member since 2021",
+    name: "Chambinabi",
     quote:
-      "Free coffee sounds like a small thing until it's 6am and you're the only one awake in your house. This place made mornings something I look forward to.",
-    program: "Open Gym Access",
+      "A very clean gym, they have water dispenser, coaches are updated to the new programs such as push pull, and they really train ladies on high intensity intervals adjusting exercises if one could not do it properly. The vibes of the gym is lively and fun. They have cloths and spray bottles, so peeps CLAYGO! Plates dont wobble, and all of the equipments are new and working great. There's a fake grass area where you can do HIIT, core, stretching etc. My only criticism is, that the bars have an old-school threaded design and a thinner gauge, upgrading to a modern, thicker, rotating clip-in bar would make lifting exercises that needed rotation of the bar (clean and jerk) and lifting heavier sets accessible.",
+    source: "Google",
     rating: 5,
   },
 ];

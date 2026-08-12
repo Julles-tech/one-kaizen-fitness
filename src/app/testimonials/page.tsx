@@ -3,7 +3,7 @@ import { Star } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { testimonials, videoTestimonials } from "@/content/testimonials";
 import { Container, Section, Eyebrow } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
+import { Card, Badge } from "@/components/ui/card";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
 import { PageHeader } from "@/components/sections/page-header";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -42,25 +42,24 @@ export default function TestimonialsPage() {
           <Reveal>
             <Eyebrow>Written Reviews</Eyebrow>
             <h2 className="mt-4 max-w-xl text-balance font-display text-3xl uppercase leading-tight tracking-wide text-ink sm:text-4xl">
-              From the front desk logbook
+              From Facebook &amp; Google
             </h2>
           </Reveal>
           <RevealGroup className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((t) => (
               <RevealItem key={t.name}>
                 <Card className="flex h-full flex-col p-7">
-                  <div className="flex gap-0.5 text-ember" aria-label={`${t.rating} out of 5 stars`}>
-                    {Array.from({ length: t.rating }).map((_, i) => (
-                      <Star key={i} size={14} className="fill-current" />
-                    ))}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex gap-0.5 text-ember" aria-label={`${t.rating} out of 5 stars`}>
+                      {Array.from({ length: t.rating }).map((_, i) => (
+                        <Star key={i} size={14} className="fill-current" />
+                      ))}
+                    </div>
+                    <Badge variant="neutral">{t.source}</Badge>
                   </div>
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft">&ldquo;{t.quote}&rdquo;</p>
                   <div className="mt-6 border-t border-line pt-4">
                     <div className="font-display text-base uppercase tracking-wide text-ink">{t.name}</div>
-                    <div className="mt-0.5 font-mono text-xs text-steel">{t.role}</div>
-                    <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-electric">
-                      {t.program}
-                    </div>
                   </div>
                 </Card>
               </RevealItem>

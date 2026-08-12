@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Star, ArrowRight } from "lucide-react";
 import { testimonials } from "@/content/testimonials";
 import { Container, Section, Eyebrow } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
+import { Card, Badge } from "@/components/ui/card";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
 
 export function TestimonialsPreview() {
@@ -30,15 +30,17 @@ export function TestimonialsPreview() {
           {featured.map((t) => (
             <RevealItem key={t.name}>
               <Card className="flex h-full flex-col p-7">
-                <div className="flex gap-0.5 text-ember" aria-label={`${t.rating} out of 5 stars`}>
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} size={14} className="fill-current" />
-                  ))}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex gap-0.5 text-ember" aria-label={`${t.rating} out of 5 stars`}>
+                    {Array.from({ length: t.rating }).map((_, i) => (
+                      <Star key={i} size={14} className="fill-current" />
+                    ))}
+                  </div>
+                  <Badge variant="neutral">{t.source}</Badge>
                 </div>
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft">&ldquo;{t.quote}&rdquo;</p>
                 <div className="mt-6 border-t border-line pt-4">
                   <div className="font-display text-base uppercase tracking-wide text-ink">{t.name}</div>
-                  <div className="mt-0.5 font-mono text-xs text-steel">{t.role}</div>
                 </div>
               </Card>
             </RevealItem>

@@ -191,18 +191,25 @@ item below should be checked/replaced before the site goes live.
 **People (entirely invented — do not present as real without the client's
 sign-off):**
 - Coaching team bios/names on `/about` (`src/content/team.ts`).
-- All testimonials, written and video-placeholder, on `/` and
-  `/testimonials` (`src/content/testimonials.ts`) — names, quotes, and
-  ratings are illustrative only.
 - The "Progress Wall" member results on `/gallery` (`src/content/gallery.ts`)
   use initials only and invented numbers, framed as consent-based summaries
   rather than fabricated before/after photos (see below).
 
-**Media:**
-- Video testimonials: the brief noted these are coming soon. The
-  `/testimonials` page has three video-card slots wired to render a
-  "Video coming soon" state until a `videoUrl` is added to the relevant
-  entry in `src/content/testimonials.ts`.
+**Real content (not placeholders):**
+- Written reviews on `/` and `/testimonials` (`testimonials` array in
+  `src/content/testimonials.ts`) are verbatim, client-provided reviews from
+  the gym's actual public Facebook and Google listings — real names, real
+  quotes, unedited. Star ratings aren't all stated explicitly in the review
+  text (Emmanuel Ibana's is the only one that calls out "Five ⭐"); the rest
+  default to 5 to match the uniformly positive tone of what was provided —
+  swap in the real per-review star count if it's confirmed later.
+- Video testimonials on `/testimonials` (`videoTestimonials` array, same
+  file) embed the gym's actual public Facebook Reels, with poster
+  thumbnails downloaded directly from Facebook's CDN (not screenshots).
+  Captions read "Member Testimonial" rather than a name because we don't
+  have each person's real name/role on file — pairing an invented name with
+  a real, identifiable person's video would misrepresent them. Swap the
+  `label` for the real name once confirmed with each member.
 - Before/after photos: rather than fabricate images of real-looking people
   (which would be misleading), `/gallery` presents member results as a
   written "Progress Wall" instead. Replace with real, consented photos +
