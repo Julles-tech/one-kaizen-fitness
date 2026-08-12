@@ -35,15 +35,38 @@ export function WhyUs() {
     <Section>
       <Container className="grid gap-14 lg:grid-cols-2 lg:items-center">
         <Reveal className="relative">
-          <div className="clip-kaizen relative aspect-[4/3] overflow-hidden border border-line">
-            <Image
-              src="/images/community.webp"
-              alt="One Kaizen Fitness coaches and members at the gym in Guiguinto, Bulacan"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-void/70 via-void/0 to-void/0" />
+          <div className="clip-kaizen relative grid aspect-[4/3] grid-cols-2 grid-rows-2 gap-1 overflow-hidden border border-line bg-void">
+            <div className="relative row-span-2 overflow-hidden">
+              <Image
+                src="/images/community/community2.webp"
+                alt="One Kaizen Fitness members and coaches posing together on the gym floor in Guiguinto, Bulacan"
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover"
+                style={{ objectPosition: "50% 70%" }}
+              />
+            </div>
+            <div className="relative overflow-hidden">
+              <Image
+                src="/images/community/community1.webp"
+                alt="A large group of One Kaizen Fitness members gathered for a photo inside the gym"
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover"
+                style={{ objectPosition: "50% 35%" }}
+              />
+            </div>
+            <div className="relative overflow-hidden">
+              <Image
+                src="/images/community/community3.webp"
+                alt="One Kaizen Fitness's team at a Kenyo Premier League basketball event"
+                fill
+                sizes="(max-width: 1024px) 50vw, 25vw"
+                className="object-cover"
+                style={{ objectPosition: "50% 65%" }}
+              />
+            </div>
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/60 via-void/0 to-void/0" />
           </div>
           <div className="absolute -bottom-5 -right-5 hidden rounded-sm border border-line bg-surface px-5 py-4 shadow-xl sm:block">
             <div className="font-display text-3xl text-electric">改善</div>
