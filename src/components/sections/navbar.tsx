@@ -53,7 +53,7 @@ export function Navbar() {
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
           <Link href="/" className="focus-ring flex items-center gap-3 shrink-0">
             <Image
-              src="/images/logo-icon.png"
+              src="/images/logo-icon.webp"
               alt=""
               width={48}
               height={48}
@@ -61,7 +61,7 @@ export function Navbar() {
               className="h-12 w-12 drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
             />
             <Image
-              src="/images/logo-wordmark.png"
+              src="/images/logo-wordmark.webp"
               alt={siteConfig.name}
               width={633}
               height={207}

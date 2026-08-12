@@ -26,14 +26,14 @@ export function Footer() {
         <div>
           <Link href="/" className="focus-ring inline-flex items-center gap-2.5">
             <Image
-              src="/images/logo-icon.png"
+              src="/images/logo-icon.webp"
               alt=""
               width={40}
               height={40}
               className="h-9 w-9 drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
             />
             <Image
-              src="/images/logo-wordmark.png"
+              src="/images/logo-wordmark.webp"
               alt={siteConfig.name}
               width={633}
               height={207}
