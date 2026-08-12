@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ComponentType } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Dumbbell, Target, Swords, ArrowRight, Check, ArrowLeft } from "lucide-react";
@@ -6,12 +7,18 @@ import { buildMetadata } from "@/lib/seo";
 import { programs, getProgram } from "@/content/programs";
 import { Container, Section, Eyebrow } from "@/components/ui/container";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 import { PageHeader } from "@/components/sections/page-header";
 import { CtaBand } from "@/components/sections/cta-band";
+import { GymUsePricing, CoachingPricing, BoxingPricing } from "@/components/sections/pricing-tables";
 
 const icons = { dumbbell: Dumbbell, target: Target, gloves: Swords };
+
+const pricingBySlug: Record<string, ComponentType> = {
+  "gym-access": GymUsePricing,
+  "personal-coaching": CoachingPricing,
+  "boxing-circuit": BoxingPricing,
+};
 
 export function generateStaticParams() {
   return programs.map((p) => ({ slug: p.slug }));
@@ -43,6 +50,7 @@ export default async function ProgramDetailPage({
 
   const Icon = icons[program.icon];
   const others = programs.filter((p) => p.slug !== program.slug);
+  const PricingComponent = pricingBySlug[program.slug];
 
   return (
     <>
@@ -100,17 +108,26 @@ export default async function ProgramDetailPage({
                 </span>
                 <p className="mt-1 text-sm text-ink">{program.cadence}</p>
               </div>
-              <Link href="/pricing" className="mt-6 block">
-                <Button className="w-full">
-                  See Rates <ArrowRight size={16} />
-                </Button>
-              </Link>
             </Card>
           </Reveal>
         </Container>
       </Section>
 
       <Section className="bg-void-soft">
+        <Container>
+          <Reveal>
+            <Eyebrow>Rates</Eyebrow>
+            <h2 className="mt-4 max-w-xl text-balance font-display text-3xl uppercase leading-tight tracking-wide text-ink sm:text-4xl">
+              What it costs to train here
+            </h2>
+          </Reveal>
+          <Reveal delay={0.05} className="mt-8">
+            <PricingComponent />
+          </Reveal>
+        </Container>
+      </Section>
+
+      <Section>
         <Container>
           <Eyebrow>Other Programs</Eyebrow>
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
