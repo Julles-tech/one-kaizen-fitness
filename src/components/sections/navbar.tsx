@@ -52,7 +52,14 @@ export function Navbar() {
       >
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
           <Link href="/" className="focus-ring flex items-center gap-2.5 shrink-0">
-            <Image src="/images/logo.webp" alt={siteConfig.name} width={40} height={32} priority className="h-9 w-auto" />
+            <Image
+              src="/images/logo-icon.png"
+              alt=""
+              width={40}
+              height={40}
+              priority
+              className="h-9 w-9 drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
+            />
             <span className="font-display text-lg tracking-wide text-ink">
               ONE<span className="text-electric">-KAIZEN</span>
             </span>

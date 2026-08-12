@@ -25,7 +25,13 @@ export function Footer() {
       <Container className="grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="focus-ring inline-flex items-center gap-2.5">
-            <Image src="/images/logo.webp" alt={siteConfig.name} width={40} height={32} className="h-9 w-auto" />
+            <Image
+              src="/images/logo-icon.png"
+              alt=""
+              width={40}
+              height={40}
+              className="h-9 w-9 drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
+            />
             <span className="font-display text-lg tracking-wide text-ink">
               ONE<span className="text-electric">-KAIZEN</span>
             </span>
