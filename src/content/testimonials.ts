@@ -65,16 +65,44 @@ export const testimonials: Testimonial[] = [
 // people. We don't have their real names/roles on file, so captions stay
 // generic rather than pairing a real video with an invented identity.
 // Swap `label` for the real name/role once confirmed with each member.
+//
+// `thumbnail` is a real poster frame captured from the Reel itself (see
+// public/images/testimonials/) — leave it unset to fall back to a plain
+// "coming soon" tile, which is also what happens while a Reel is still
+// private/unpublished on Facebook's side.
 export type VideoTestimonial = {
   videoUrl: string;
   label: string;
+  thumbnail?: string;
 };
 
 export const videoTestimonials: VideoTestimonial[] = [
+  // Private/restricted on Facebook's side as of the last check — re-add a
+  // thumbnail once it's public and re-verified.
   { videoUrl: "https://www.facebook.com/reel/1629444788275463", label: "Member Testimonial" },
-  { videoUrl: "https://www.facebook.com/reel/1313184453638700", label: "Member Testimonial" },
-  { videoUrl: "https://www.facebook.com/reel/2444810379319772", label: "Member Testimonial" },
-  { videoUrl: "https://www.facebook.com/reel/27377785981862571", label: "Member Testimonial" },
-  { videoUrl: "https://www.facebook.com/reel/1024355870179812", label: "Member Testimonial" },
-  { videoUrl: "https://www.facebook.com/reel/27605311335792314", label: "Member Testimonial" },
+  {
+    videoUrl: "https://www.facebook.com/reel/1313184453638700",
+    label: "Member Testimonial",
+    thumbnail: "/images/testimonials/thumb-2.webp",
+  },
+  {
+    videoUrl: "https://www.facebook.com/reel/2444810379319772",
+    label: "Member Testimonial",
+    thumbnail: "/images/testimonials/thumb-3.webp",
+  },
+  {
+    videoUrl: "https://www.facebook.com/reel/27377785981862571",
+    label: "Member Testimonial",
+    thumbnail: "/images/testimonials/thumb-4.webp",
+  },
+  {
+    videoUrl: "https://www.facebook.com/reel/1024355870179812",
+    label: "Member Testimonial",
+    thumbnail: "/images/testimonials/thumb-5.webp",
+  },
+  {
+    videoUrl: "https://www.facebook.com/reel/27605311335792314",
+    label: "Member Testimonial",
+    thumbnail: "/images/testimonials/thumb-6.webp",
+  },
 ];

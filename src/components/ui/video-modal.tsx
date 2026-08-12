@@ -13,12 +13,19 @@ import { useMediaQuery } from "@/lib/use-media-query";
  * private or restricted videos fall back to a "watch on Facebook" prompt
  * inside the frame, which is a Facebook-side limitation we can't bypass.
  */
+// Reels are natively 9:16. Passing explicit width/height (not just width)
+// tells Facebook's plugin to render the player at exactly that box instead
+// of guessing a 16:9-ish height and padding the rest with blank space.
+const EMBED_WIDTH = 360;
+const EMBED_HEIGHT = 640;
+
 function buildFacebookEmbedSrc(videoUrl: string) {
   const params = new URLSearchParams({
     href: videoUrl,
     show_text: "false",
     autoplay: "true",
-    width: "360",
+    width: String(EMBED_WIDTH),
+    height: String(EMBED_HEIGHT),
   });
   return `https://www.facebook.com/plugins/video.php?${params.toString()}`;
 }
