@@ -10,7 +10,7 @@ import { VideoModal } from "@/components/ui/video-modal";
 function VideoTile({ video, onPlay }: { video: VideoTestimonial; onPlay: () => void }) {
   if (!video.thumbnail) {
     return (
-      <div className="group relative aspect-video overflow-hidden rounded-md border border-line bg-void-soft">
+      <div className="group relative aspect-[360/582] max-h-[440px] overflow-hidden rounded-md border border-line bg-void-soft">
         <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[repeating-linear-gradient(135deg,var(--color-surface)_0,var(--color-surface)_10px,var(--color-void-soft)_10px,var(--color-void-soft)_20px)] p-6 text-center">
           <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-electric text-electric">
             <Play size={20} className="ml-0.5 fill-current" />
@@ -29,7 +29,7 @@ function VideoTile({ video, onPlay }: { video: VideoTestimonial; onPlay: () => v
       type="button"
       onClick={onPlay}
       aria-label="Play member video testimonial"
-      className="focus-ring group relative aspect-video w-full overflow-hidden rounded-md border border-line bg-void-soft"
+      className="focus-ring group relative aspect-[360/582] max-h-[440px] w-full overflow-hidden rounded-md border border-line bg-void-soft"
     >
       <Image
         src={video.thumbnail}
