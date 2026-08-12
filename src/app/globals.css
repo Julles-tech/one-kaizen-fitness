@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* Manual dark-mode toggle: .dark class on <html> wins over system preference */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* ---- Core brand palette (light mode defaults) ---- */
+  --color-void: #faf8f4;
+  --color-void-soft: #f1ede4;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-ink: #14171a;
+  --color-ink-soft: #4a5157;
+  --color-steel: #6b747c;
+  --color-line: rgba(20, 23, 26, 0.12);
+
+  --color-electric: #1b84b5;
+  --color-electric-dim: #146a92;
+  --color-electric-bright: #29a9e0;
+  --color-ember: #c77f1f;
+  --color-ember-bright: #f4a93e;
+  --color-bone: #14171a;
+
+  --shadow-color: 210 30% 10%;
+}
+
+.dark {
+  --color-void: #0a0c0e;
+  --color-void-soft: #101318;
+  --color-surface: #14181d;
+  --color-surface-raised: #191e24;
+  --color-ink: #f5f3ec;
+  --color-ink-soft: #c9c6bc;
+  --color-steel: #838c94;
+  --color-line: rgba(245, 243, 236, 0.1);
+
+  --color-electric: #29a9e0;
+  --color-electric-dim: #1d7ba8;
+  --color-electric-bright: #6ecdf5;
+  --color-ember: #f4a93e;
+  --color-ember-bright: #ffc46b;
+  --color-bone: #f5f3ec;
+}
+
+@theme inline {
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-body: var(--font-manrope), "Inter", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-void: var(--color-void);
+  --color-void-soft: var(--color-void-soft);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-steel: var(--color-steel);
+  --color-line: var(--color-line);
+
+  --color-electric: var(--color-electric);
+  --color-electric-dim: var(--color-electric-dim);
+  --color-electric-bright: var(--color-electric-bright);
+  --color-ember: var(--color-ember);
+  --color-ember-bright: var(--color-ember-bright);
+  --color-bone: var(--color-bone);
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-electric);
+  color: #06090b;
+}
+
+/* Angular "cut corner" motif — used sparingly as the brand's signature edge */
+.clip-kaizen {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%);
+}
+
+.clip-kaizen-sm {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 3px;
+}
