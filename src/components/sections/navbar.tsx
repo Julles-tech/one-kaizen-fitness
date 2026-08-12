@@ -60,9 +60,14 @@ export function Navbar() {
               priority
               className="h-9 w-9 drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
             />
-            <span className="font-display text-lg tracking-wide text-ink">
-              ONE<span className="text-electric">-KAIZEN</span>
-            </span>
+            <Image
+              src="/images/logo-wordmark.png"
+              alt={siteConfig.name}
+              width={633}
+              height={207}
+              priority
+              className="h-8 w-auto drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
+            />
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">

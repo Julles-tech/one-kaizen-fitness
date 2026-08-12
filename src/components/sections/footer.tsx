@@ -32,9 +32,13 @@ export function Footer() {
               height={40}
               className="h-9 w-9 drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
             />
-            <span className="font-display text-lg tracking-wide text-ink">
-              ONE<span className="text-electric">-KAIZEN</span>
-            </span>
+            <Image
+              src="/images/logo-wordmark.png"
+              alt={siteConfig.name}
+              width={633}
+              height={207}
+              className="h-8 w-auto drop-shadow-[0_0_1px_rgba(20,23,26,0.45)] dark:drop-shadow-none"
+            />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
             {siteConfig.description}
