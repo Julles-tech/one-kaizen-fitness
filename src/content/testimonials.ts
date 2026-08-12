@@ -77,9 +77,6 @@ export type VideoTestimonial = {
 };
 
 export const videoTestimonials: VideoTestimonial[] = [
-  // Private/restricted on Facebook's side as of the last check — re-add a
-  // thumbnail once it's public and re-verified.
-  { videoUrl: "https://www.facebook.com/reel/1629444788275463", label: "Member Testimonial" },
   {
     videoUrl: "https://www.facebook.com/reel/1313184453638700",
     label: "Member Testimonial",
