@@ -7,7 +7,7 @@ import { galleryItems, type GalleryItem } from "@/content/gallery";
 import { cn } from "@/lib/utils";
 import { RevealGroup, RevealItem } from "@/components/ui/reveal";
 
-const categories: (GalleryItem["category"] | "All")[] = ["All", "Facility", "Training", "Community"];
+const categories: (GalleryItem["category"] | "All")[] = ["All", "Facility", "Equipment", "Community"];
 
 function Tile({ item }: { item: GalleryItem }) {
   return (

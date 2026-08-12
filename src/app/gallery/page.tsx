@@ -22,7 +22,7 @@ export default function GalleryPage() {
       <PageHeader
         eyebrow="Gallery"
         title="Inside the gym."
-        description="Facility, training sessions, and the community that shows up for them. Full photo set is being shot and uploaded on a rolling basis."
+        description="The floor, the equipment, and the community that shows up for it every day — a real look inside our gym in Guiguinto, Bulacan."
       />
 
       <Section>
