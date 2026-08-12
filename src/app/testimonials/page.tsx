@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Star } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
-import { testimonials } from "@/content/testimonials";
+import { testimonials, videoTestimonials } from "@/content/testimonials";
 import { Container, Section, Eyebrow } from "@/components/ui/container";
 import { Card } from "@/components/ui/card";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
@@ -33,7 +33,7 @@ export default function TestimonialsPage() {
               In their own words
             </h2>
           </Reveal>
-          <TestimonialVideos testimonials={testimonials.slice(0, 3)} />
+          <TestimonialVideos videos={videoTestimonials} />
         </Container>
       </Section>
 

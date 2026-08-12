@@ -1,15 +1,5 @@
 // PLACEHOLDER content — replace names, quotes, and photos with real member
 // stories once collected.
-//
-// Video testimonials: set `videoUrl` to the testimonial's public Facebook
-// Reel or Video permalink, e.g.:
-//   https://www.facebook.com/reel/1234567890123456
-//   https://www.facebook.com/onekaizenfitnessgz/videos/1234567890123456/
-// It's embedded via Facebook's video plugin (no app id needed) and only
-// loads when a visitor clicks play. The Reel/video MUST be set to Public
-// on Facebook — private or restricted ones show a "watch on Facebook"
-// prompt inside the player instead of playing, which is a Facebook-side
-// limitation. Leave `videoUrl` unset to keep the "coming soon" state.
 
 export type Testimonial = {
   name: string;
@@ -17,7 +7,6 @@ export type Testimonial = {
   quote: string;
   program: string;
   rating: number;
-  videoUrl?: string;
 };
 
 export const testimonials: Testimonial[] = [
@@ -69,4 +58,23 @@ export const testimonials: Testimonial[] = [
     program: "Open Gym Access",
     rating: 5,
   },
+];
+
+// Real member Reels, embedded via Facebook's video plugin (see VideoModal) —
+// unlike the written quotes above, these link to actual, identifiable
+// people. We don't have their real names/roles on file, so captions stay
+// generic rather than pairing a real video with an invented identity.
+// Swap `label` for the real name/role once confirmed with each member.
+export type VideoTestimonial = {
+  videoUrl: string;
+  label: string;
+};
+
+export const videoTestimonials: VideoTestimonial[] = [
+  { videoUrl: "https://www.facebook.com/reel/1629444788275463", label: "Member Testimonial" },
+  { videoUrl: "https://www.facebook.com/reel/1313184453638700", label: "Member Testimonial" },
+  { videoUrl: "https://www.facebook.com/reel/2444810379319772", label: "Member Testimonial" },
+  { videoUrl: "https://www.facebook.com/reel/27377785981862571", label: "Member Testimonial" },
+  { videoUrl: "https://www.facebook.com/reel/1024355870179812", label: "Member Testimonial" },
+  { videoUrl: "https://www.facebook.com/reel/27605311335792314", label: "Member Testimonial" },
 ];
