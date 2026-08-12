@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ImageIcon } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { galleryItems, type GalleryItem } from "@/content/gallery";
 import { cn } from "@/lib/utils";
-import { RevealGroup, RevealItem } from "@/components/ui/reveal";
+import { useMediaQuery } from "@/lib/use-media-query";
 
 const categories: (GalleryItem["category"] | "All")[] = ["All", "Facility", "Equipment", "Community"];
 
@@ -40,6 +41,7 @@ function Tile({ item }: { item: GalleryItem }) {
 
 export function GalleryGrid() {
   const [active, setActive] = useState<(typeof categories)[number]>("All");
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const filtered = active === "All" ? galleryItems : galleryItems.filter((i) => i.category === active);
 
   return (
@@ -62,13 +64,22 @@ export function GalleryGrid() {
         ))}
       </div>
 
-      <RevealGroup className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((item) => (
-          <RevealItem key={item.title}>
-            <Tile item={item} />
-          </RevealItem>
-        ))}
-      </RevealGroup>
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence initial={false}>
+          {filtered.map((item) => (
+            <motion.div
+              key={item.title}
+              layout={!reduced}
+              initial={{ opacity: 0, y: reduced ? 0 : 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Tile item={item} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
