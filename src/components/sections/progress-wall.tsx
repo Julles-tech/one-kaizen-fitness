@@ -97,14 +97,14 @@ export function ProgressWall({ photos }: { photos: ProgressPhoto[] }) {
 
   return (
     <>
-      <div className="columns-1 gap-5 sm:columns-2 lg:columns-3 [column-fill:_balance]">
+      <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {photos.map((photo) => (
           <button
             key={photo.image}
             type="button"
             onClick={() => setActive(photo)}
             aria-label={`View ${photo.title}`}
-            className="focus-ring group mb-5 block w-full overflow-hidden rounded-md border border-line bg-void-soft [break-inside:avoid]"
+            className="focus-ring group block w-full overflow-hidden rounded-md border border-line bg-void-soft"
           >
             <div className="relative">
               <Image
