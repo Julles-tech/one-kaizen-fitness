@@ -49,33 +49,101 @@ export const galleryItems: GalleryItem[] = [
   { category: "Community", title: "New member welcome", image: "/images/gallery/community/c14.webp" },
 ];
 
-export type ProgressEntry = {
-  member: string;
-  program: string;
-  duration: string;
-  result: string;
+// Real before/after photos from One Kaizen's 100-Day Challenge, sourced
+// from photos/progress-wall/. Five are the challenge's competition-result
+// slides (Grand Winner through 4th Place); the other five are individual
+// member before/afters shared with the gym's consent for marketing. Only
+// Marie Bedania's photo has a name and measurements attached to it in the
+// source image — the rest stay unnamed rather than inventing an identity
+// to go with a real, identifiable person's photo. width/height are each
+// photo's real pixel dimensions so the grid never crops or distorts them.
+export type ProgressPhoto = {
+  image: string;
+  width: number;
+  height: number;
+  title: string;
+  description: string;
 };
 
-// "Before & after" is presented as consent-based member results rather than
-// fabricated transformation photos — replace with real photos + written
-// consent once collected.
-export const progressWall: ProgressEntry[] = [
+export const progressWall: ProgressPhoto[] = [
   {
-    member: "M.S.",
-    program: "Personal Coaching",
-    duration: "8 months",
-    result: "Added 25kg to her squat and dropped from 0 to 3 unassisted pull-ups.",
+    image: "/images/progress-wall/progress2.webp",
+    width: 1400,
+    height: 788,
+    title: "Grand Winner — 100-Day Challenge",
+    description:
+      "Named Grand Winner of One Kaizen's 100-Day Challenge — the most complete transformation of the cohort, built through consistent coaching and daily accountability on the floor.",
   },
   {
-    member: "J.R.",
-    program: "Open Gym + Boxing",
-    duration: "1 year",
-    result: "Down 14kg and now trains boxing conditioning three times a week.",
+    image: "/images/progress-wall/progress1.webp",
+    width: 1080,
+    height: 1080,
+    title: "Member Transformation — 100-Day Challenge",
+    description:
+      "Started the 100-Day Challenge at 80kg and used every one of those days to rebuild her routine from the ground up, one coached session at a time.",
   },
   {
-    member: "R.M.",
-    program: "Personal Coaching",
-    duration: "6 months",
-    result: "Rebuilt strength after a shoulder injury with a coach-guided return-to-lift program.",
+    image: "/images/progress-wall/progress4.webp",
+    width: 1400,
+    height: 788,
+    title: "1st Place — 100-Day Challenge",
+    description:
+      "Placed 1st in One Kaizen's 100-Day Challenge, turning 100 days of consistent training and coaching into a complete physique transformation.",
+  },
+  {
+    image: "/images/progress-wall/progress9.webp",
+    width: 1080,
+    height: 1080,
+    title: "Marie Bedania — 100-Day Challenge",
+    description:
+      "From November 17, 2025 to February 11, 2026, Marie went from 64kg to 61kg and trimmed her waist from 34in to 30in — logged, measured progress, week over week.",
+  },
+  {
+    image: "/images/progress-wall/progress6.webp",
+    width: 1400,
+    height: 788,
+    title: "2nd Place — 100-Day Challenge",
+    description:
+      "Placed 2nd in One Kaizen's 100-Day Challenge — proof that 100 days of consistent coaching and training compounds fast.",
+  },
+  {
+    image: "/images/progress-wall/progress5.webp",
+    width: 1080,
+    height: 1080,
+    title: "Member Transformation — 100-Day Challenge",
+    description:
+      "100 days of consistent training and coaching, turned into a complete transformation from day one to day one hundred.",
+  },
+  {
+    image: "/images/progress-wall/progress8.webp",
+    width: 1400,
+    height: 788,
+    title: "3rd Place — 100-Day Challenge",
+    description:
+      "Placed 3rd in One Kaizen's 100-Day Challenge, built on 100 straight days of coached training on the gym floor.",
+  },
+  {
+    image: "/images/progress-wall/progress7.webp",
+    width: 1080,
+    height: 1080,
+    title: "Member Transformation — 100-Day Challenge",
+    description:
+      "100 days of consistent training and coaching turned into a transformation she carries with her well past the challenge's finish line.",
+  },
+  {
+    image: "/images/progress-wall/progress10.webp",
+    width: 1400,
+    height: 788,
+    title: "4th Place — 100-Day Challenge",
+    description:
+      "Placed 4th in One Kaizen's 100-Day Challenge — a full 100 days of consistent training and coaching, floor to finish.",
+  },
+  {
+    image: "/images/progress-wall/progress3.webp",
+    width: 1080,
+    height: 1080,
+    title: "Member Transformation — 100-Day Challenge",
+    description:
+      "Logged in at 63kg to start the 100-Day Challenge and used the full 100 days to rebuild strength and confidence on the floor.",
   },
 ];

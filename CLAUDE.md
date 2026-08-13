@@ -188,12 +188,6 @@ item below should be checked/replaced before the site goes live.
 - Domain (`onekaizenfitness.ph`) — the site isn't deployed there yet; set
   `NEXT_PUBLIC_SITE_URL` once a real domain exists.
 
-**People (entirely invented — do not present as real without the client's
-sign-off):**
-- The "Progress Wall" member results on `/gallery` (`src/content/gallery.ts`)
-  use initials only and invented numbers, framed as consent-based summaries
-  rather than fabricated before/after photos (see below).
-
 **Real content (not placeholders):**
 - Coaching team on `/about` (`src/content/team.ts`) — real names and photos,
   cropped from the gym's own coach-profile posters
@@ -217,10 +211,16 @@ sign-off):**
   have each person's real name/role on file — pairing an invented name with
   a real, identifiable person's video would misrepresent them. Swap the
   `label` for the real name once confirmed with each member.
-- Before/after photos: rather than fabricate images of real-looking people
-  (which would be misleading), `/gallery` presents member results as a
-  written "Progress Wall" instead. Replace with real, consented photos +
-  quotes once collected — the section is structured to accept them.
+- The "Progress Wall" on `/gallery` (`progressWall` array in
+  `src/content/gallery.ts`) uses the gym's real 100-Day Challenge photos
+  (`photos/progress-wall/`) — five competition-placement slides (Grand
+  Winner through 4th Place) and five individual member before/afters,
+  each opening a popup with a description on click. Only Marie Bedania's
+  photo has a name/measurements printed on it in the source image; the
+  other four before/afters stay unnamed rather than inventing an identity
+  to pair with a real, identifiable person's photo. Numbers quoted in each
+  description (starting weight, dates, measurements) are only used where
+  they're actually legible in the source image — not estimated.
 - `/gallery`'s facility/training photo grid has one real photo (the
   client-provided gym/community shot) and several labeled "Photo coming
   soon" placeholder tiles (`src/content/gallery.ts` — add an `image` path

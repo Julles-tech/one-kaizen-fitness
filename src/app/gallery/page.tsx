@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { TrendingUp } from "lucide-react";
 import { buildMetadata } from "@/lib/seo";
 import { progressWall } from "@/content/gallery";
 import { Container, Section, Eyebrow } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
+import { Reveal } from "@/components/ui/reveal";
 import { PageHeader } from "@/components/sections/page-header";
 import { CtaBand } from "@/components/sections/cta-band";
 import { GalleryGrid } from "@/components/sections/gallery-grid";
+import { ProgressWall } from "@/components/sections/progress-wall";
 
 export const metadata: Metadata = buildMetadata({
   title: "Gallery",
@@ -39,32 +38,14 @@ export default function GalleryPage() {
               Progress wall
             </h2>
             <p className="mt-3 max-w-xl text-ink-soft">
-              We share member results with consent, in members’ own words. Photo before/afters are
-              added to this wall as they’re collected and approved.
+              Real results from One Kaizen’s 100-Day Challenge, shared with consent. Tap any photo
+              for the story behind it.
             </p>
           </Reveal>
 
-          <RevealGroup className="mt-10 grid gap-5 md:grid-cols-3">
-            {progressWall.map((entry) => (
-              <RevealItem key={entry.member}>
-                <Card className="flex h-full flex-col p-7">
-                  <TrendingUp size={20} className="text-electric" />
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-ink-soft">{entry.result}</p>
-                  <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
-                    <div>
-                      <div className="font-display text-lg uppercase tracking-wide text-ink">
-                        {entry.member}
-                      </div>
-                      <div className="font-mono text-xs text-steel">{entry.program}</div>
-                    </div>
-                    <span className="rounded-xs border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-steel">
-                      {entry.duration}
-                    </span>
-                  </div>
-                </Card>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+          <div className="mt-10">
+            <ProgressWall photos={progressWall} />
+          </div>
         </Container>
       </Section>
 
