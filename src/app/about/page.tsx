@@ -51,13 +51,13 @@ export default function AboutPage() {
 
       <Section>
         <Container className="grid gap-14 lg:grid-cols-2 lg:items-center">
-          <Reveal className="clip-kaizen relative aspect-[4/3] overflow-hidden border border-line">
+          <Reveal className="clip-kaizen relative aspect-[1640/924] overflow-hidden border border-line">
             <Image
               src="/images/community.webp"
               alt="One Kaizen Fitness coaches and members inside the gym"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              className="object-contain"
             />
           </Reveal>
 
@@ -129,30 +129,32 @@ export default function AboutPage() {
           <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((member) => (
               <RevealItem key={member.name}>
-                <Card className="flex h-full flex-col p-7">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-void-soft font-display text-xl text-electric">
-                    {member.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
+                <Card className="flex h-full flex-col overflow-hidden">
+                  <div className="relative aspect-square w-full overflow-hidden">
+                    <Image
+                      src={member.photo}
+                      alt={`${member.name}, coach at One Kaizen Fitness`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
                   </div>
-                  <h3 className="mt-5 font-display text-xl uppercase tracking-wide text-ink">
-                    {member.name}
-                  </h3>
-                  <p className="mt-0.5 font-mono text-xs uppercase tracking-wider text-electric">
-                    {member.role}
-                  </p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{member.bio}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {member.focus.map((f) => (
-                      <li
-                        key={f}
-                        className="rounded-xs border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-steel"
-                      >
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="font-display text-xl uppercase tracking-wide text-ink">
+                      {member.name}
+                    </h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">{member.bio}</p>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {member.focus.map((f) => (
+                        <li
+                          key={f}
+                          className="rounded-xs border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-steel"
+                        >
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </Card>
               </RevealItem>
             ))}

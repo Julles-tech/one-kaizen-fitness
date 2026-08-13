@@ -41,7 +41,7 @@ export const siteConfig = {
 
   founded: 2021, // PLACEHOLDER
   memberCount: "300+", // PLACEHOLDER
-  coachCount: 6, // PLACEHOLDER — reflects small-team scale from brief
+  coachCount: 6, // confirmed — matches the 6 real coaches in src/content/team.ts
 
   nav: [
     { label: "Programs", href: "/programs" },

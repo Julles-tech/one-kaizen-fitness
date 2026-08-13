@@ -1,30 +1,50 @@
-// PLACEHOLDER team bios — replace with the real coaching staff's names,
-// certifications, and photos.
+// Real coaching staff — names, photos, and certifications are sourced
+// directly from the gym's own coach-profile posters (photos/coaches/),
+// not invented. Bios are kept short and factual since we only have each
+// coach's certifications on file, not a personal background story.
 
 export type TeamMember = {
   name: string;
-  role: string;
+  photo: string;
   bio: string;
   focus: string[];
 };
 
 export const team: TeamMember[] = [
   {
-    name: "Kevin Aquino",
-    role: "Founder & Head Coach",
-    bio: "Opened One Kaizen in 2021 after years of coaching out of borrowed gym space around Bulacan. Believes the best program is the one a member will actually keep showing up for.",
-    focus: ["Strength programming", "Powerlifting", "Coach development"],
+    name: "Coach Jayson",
+    photo: "/images/team/coach-jayson.webp",
+    bio: "Certified fitness practitioner leading functional training assessments and boxing striking protocol for members at every level.",
+    focus: ["Certified Fitness Practitioner", "Boxing — Striking Protocol", "Functional Training Assessment"],
   },
   {
-    name: "Michelle Ocampo",
-    role: "Personal Coach",
-    bio: "Specializes in first-time gym-goers — building confidence and correct form before load ever becomes the priority.",
-    focus: ["Beginner coaching", "Mobility", "Weight management"],
+    name: "Coach Enrico",
+    photo: "/images/team/coach-enrico.webp",
+    bio: "Gold's Gym-certified fitness instructor coaching functional training assessment and programming on the floor.",
+    focus: ["Gold's Gym Fitness Instructor (FIC)", "Functional Training Assessment"],
   },
   {
-    name: "Dennis Villaruel",
-    role: "Boxing & Circuit Coach",
-    bio: "Former amateur boxer who now runs the gym's pad work and circuit sessions with an emphasis on technique over speed.",
-    focus: ["Boxing fundamentals", "Conditioning circuits", "Footwork"],
+    name: "Coach Bert",
+    photo: "/images/team/coach-bert.webp",
+    bio: "Coaches functional training assessment and programming, building each member's plan around how they actually move.",
+    focus: ["Functional Training Assessment", "Programming"],
+  },
+  {
+    name: "Coach RJay",
+    photo: "/images/team/coach-rjay.webp",
+    bio: "Coaches functional training assessment and programming, building each member's plan around how they actually move.",
+    focus: ["Functional Training Assessment", "Programming"],
+  },
+  {
+    name: "Coach Eman",
+    photo: "/images/team/coach-eman.webp",
+    bio: "Coaches functional training assessment and programming, building each member's plan around how they actually move.",
+    focus: ["Functional Training Assessment", "Programming"],
+  },
+  {
+    name: "Coach Abby",
+    photo: "/images/team/coach-abby.webp",
+    bio: "Coaches functional training assessment and programming, building each member's plan around how they actually move.",
+    focus: ["Functional Training Assessment", "Programming"],
   },
 ];

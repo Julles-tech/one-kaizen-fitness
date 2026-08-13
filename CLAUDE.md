@@ -190,12 +190,19 @@ item below should be checked/replaced before the site goes live.
 
 **People (entirely invented — do not present as real without the client's
 sign-off):**
-- Coaching team bios/names on `/about` (`src/content/team.ts`).
 - The "Progress Wall" member results on `/gallery` (`src/content/gallery.ts`)
   use initials only and invented numbers, framed as consent-based summaries
   rather than fabricated before/after photos (see below).
 
 **Real content (not placeholders):**
+- Coaching team on `/about` (`src/content/team.ts`) — real names and photos,
+  cropped from the gym's own coach-profile posters
+  (`photos/coaches/Coach *.jpg`). `focus` tags are each coach's actual
+  certifications as printed on their poster (e.g. Coach Jayson's boxing
+  striking-protocol cert, Coach Enrico's Gold's Gym FIC). Bios are kept
+  short and factual since we only have certifications on file, not a
+  personal background for each coach — expand with real bios if the client
+  provides them.
 - Written reviews on `/` and `/testimonials` (`testimonials` array in
   `src/content/testimonials.ts`) are verbatim, client-provided reviews from
   the gym's actual public Facebook and Google listings — real names, real
