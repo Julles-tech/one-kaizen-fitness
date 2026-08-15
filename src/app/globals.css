@@ -70,6 +70,34 @@
 
   --animate-marquee: marquee 32s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
+  --animate-hero-pan: hero-pan 22s ease-in-out infinite alternate;
+}
+
+@keyframes hero-pan {
+  from {
+    transform: scale(1.1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.18) translate3d(-1.5%, -1.5%, 0);
+  }
+}
+
+/* Six-photo bento mosaic for the home hero's collage (desktop only — see
+   hero-collage.tsx, which swaps to a single full-bleed photo below lg).
+   Scoped to sit under the visible right-hand portion of the hero only: the
+   headline column is left uncovered on purpose so no photo ends up hidden
+   entirely behind the copy. */
+.hero-collage-grid {
+  display: grid;
+  height: 100%;
+  gap: 0.5rem;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas:
+    "mid mid mid mid mid mid2 mid2 mid2 tall1 tall1 tall1 tall1"
+    "mid mid mid mid mid mid2 mid2 mid2 tall1 tall1 tall1 tall1"
+    "mid mid mid mid mid low  low  low  tall2 tall2 tall2 tall2"
+    "wide wide wide wide wide wide wide wide tall2 tall2 tall2 tall2";
 }
 
 @keyframes marquee {

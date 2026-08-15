@@ -118,11 +118,11 @@ piece, pricing structure — is original to One Kaizen Fitness.
 Dark is the default and the brand's natural state — the gym's actual
 interior is black with blue signage, and the logo is designed for a black
 background (it ships with a solid black canvas baked into the source
-file). Light mode is fully implemented and WCAG-AA checked (see `:root` in
-`globals.css`), and is available via:
-- System preference on first visit (`prefers-color-scheme`).
-- A manual toggle in the nav (`src/components/ui/theme-toggle.tsx`), which
-  persists to `localStorage` and overrides system preference thereafter.
+file). Every visitor loads in dark mode regardless of OS/browser
+`prefers-color-scheme`; light mode is fully implemented and WCAG-AA
+checked (see `:root` in `globals.css`), but is opt-in only, via a manual
+toggle in the nav (`src/components/ui/theme-toggle.tsx`), which persists
+to `localStorage` and is the only thing that switches a visitor to light.
 
 Implementation detail: theme state is read via `useSyncExternalStore`
 (`src/lib/use-media-query.ts`), not a `useEffect` + `useState` pair — this

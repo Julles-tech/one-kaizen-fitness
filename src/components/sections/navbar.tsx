@@ -8,8 +8,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
+
+// Dark/light toggle is temporarily hidden site-wide — dark is the fixed look for now.
+// The ThemeToggle component and its theme logic (src/components/ui/theme-toggle.tsx,
+// src/lib/use-media-query.ts) are untouched; re-add <ThemeToggle /> below to bring it back.
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -86,7 +89,6 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <ThemeToggle />
             <Button variant="primary" size="sm" onClick={() => window.open(siteConfig.contact.messengerUrl, "_blank")}>
               <MessageCircle size={14} />
               Message Us
@@ -94,7 +96,6 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggle />
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}

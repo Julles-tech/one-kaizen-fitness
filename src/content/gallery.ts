@@ -58,6 +58,7 @@ export const galleryItems: GalleryItem[] = [
 // to go with a real, identifiable person's photo. width/height are each
 // photo's real pixel dimensions so the grid never crops or distorts them.
 export type ProgressPhoto = {
+  category: "Placements" | "Transformations";
   image: string;
   width: number;
   height: number;
@@ -68,6 +69,7 @@ export type ProgressPhoto = {
 export const progressWall: ProgressPhoto[] = [
   // Competition placements, ranked Grand Winner through 4th Place.
   {
+    category: "Placements",
     image: "/images/progress-wall/progress2.webp",
     width: 1400,
     height: 788,
@@ -76,6 +78,7 @@ export const progressWall: ProgressPhoto[] = [
       "Named Grand Winner of One Kaizen's 100-Day Challenge — the most complete transformation of the cohort, built through consistent coaching and daily accountability on the floor.",
   },
   {
+    category: "Placements",
     image: "/images/progress-wall/progress4.webp",
     width: 1400,
     height: 788,
@@ -84,6 +87,7 @@ export const progressWall: ProgressPhoto[] = [
       "Placed 1st in One Kaizen's 100-Day Challenge, turning 100 days of consistent training and coaching into a complete physique transformation.",
   },
   {
+    category: "Placements",
     image: "/images/progress-wall/progress6.webp",
     width: 1400,
     height: 788,
@@ -92,6 +96,7 @@ export const progressWall: ProgressPhoto[] = [
       "Placed 2nd in One Kaizen's 100-Day Challenge — proof that 100 days of consistent coaching and training compounds fast.",
   },
   {
+    category: "Placements",
     image: "/images/progress-wall/progress8.webp",
     width: 1400,
     height: 788,
@@ -100,6 +105,7 @@ export const progressWall: ProgressPhoto[] = [
       "Placed 3rd in One Kaizen's 100-Day Challenge, built on 100 straight days of coached training on the gym floor.",
   },
   {
+    category: "Placements",
     image: "/images/progress-wall/progress10.webp",
     width: 1400,
     height: 788,
@@ -110,6 +116,7 @@ export const progressWall: ProgressPhoto[] = [
 
   // Individual member before/afters.
   {
+    category: "Transformations",
     image: "/images/progress-wall/progress1.webp",
     width: 1080,
     height: 1080,
@@ -118,6 +125,7 @@ export const progressWall: ProgressPhoto[] = [
       "Started the 100-Day Challenge at 80kg and used every one of those days to rebuild her routine from the ground up, one coached session at a time.",
   },
   {
+    category: "Transformations",
     image: "/images/progress-wall/progress9.webp",
     width: 1080,
     height: 1080,
@@ -126,6 +134,7 @@ export const progressWall: ProgressPhoto[] = [
       "From November 17, 2025 to February 11, 2026, Marie went from 64kg to 61kg and trimmed her waist from 34in to 30in — logged, measured progress, week over week.",
   },
   {
+    category: "Transformations",
     image: "/images/progress-wall/progress5.webp",
     width: 1080,
     height: 1080,
@@ -134,6 +143,7 @@ export const progressWall: ProgressPhoto[] = [
       "100 days of consistent training and coaching, turned into a complete transformation from day one to day one hundred.",
   },
   {
+    category: "Transformations",
     image: "/images/progress-wall/progress7.webp",
     width: 1080,
     height: 1080,
@@ -142,6 +152,7 @@ export const progressWall: ProgressPhoto[] = [
       "100 days of consistent training and coaching turned into a transformation she carries with her well past the challenge's finish line.",
   },
   {
+    category: "Transformations",
     image: "/images/progress-wall/progress3.webp",
     width: 1080,
     height: 1080,

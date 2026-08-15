@@ -6,7 +6,10 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import type { ProgressPhoto } from "@/content/gallery";
+import { cn } from "@/lib/utils";
 import { useMediaQuery } from "@/lib/use-media-query";
+
+const filters: (ProgressPhoto["category"] | "All")[] = ["All", "Placements", "Transformations"];
 
 function ProgressModal({
   photo,
@@ -94,36 +97,63 @@ function ProgressModal({
 
 export function ProgressWall({ photos }: { photos: ProgressPhoto[] }) {
   const [active, setActive] = useState<ProgressPhoto | null>(null);
+  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const filtered = filter === "All" ? photos : photos.filter((p) => p.category === filter);
 
   return (
     <>
-      <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {photos.map((photo) => (
+      <div className="flex flex-wrap gap-2">
+        {filters.map((f) => (
           <button
-            key={photo.image}
+            key={f}
             type="button"
-            onClick={() => setActive(photo)}
-            aria-label={`View ${photo.title}`}
-            className="focus-ring group block w-full overflow-hidden rounded-md border border-line bg-void-soft"
+            onClick={() => setFilter(f)}
+            className={cn(
+              "focus-ring rounded-xs border px-4 py-2 font-mono text-xs uppercase tracking-wider transition-colors",
+              filter === f
+                ? "border-electric bg-electric text-[#06090b]"
+                : "border-line text-ink-soft hover:border-electric hover:text-electric"
+            )}
           >
-            <div className="relative">
-              <Image
-                src={photo.image}
-                alt={photo.title}
-                width={photo.width}
-                height={photo.height}
-                className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void/90 to-transparent p-4 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-electric-bright">
-                  View story
-                </p>
-                <p className="mt-0.5 text-sm font-medium text-bone">{photo.title}</p>
-              </div>
-            </div>
+            {f}
           </button>
         ))}
+      </div>
+
+      <div className="mt-8 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <AnimatePresence initial={false}>
+          {filtered.map((photo) => (
+            <motion.button
+              key={photo.image}
+              type="button"
+              layout={!reduced}
+              initial={{ opacity: 0, y: reduced ? 0 : 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.35, ease: [0.16, 1, 0.3, 1] }}
+              onClick={() => setActive(photo)}
+              aria-label={`View ${photo.title}`}
+              className="focus-ring group block w-full overflow-hidden rounded-md border border-line bg-void-soft"
+            >
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src={photo.image}
+                  alt={photo.title}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void/90 to-transparent p-4 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-electric-bright">
+                    View story
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-bone">{photo.title}</p>
+                </div>
+              </div>
+            </motion.button>
+          ))}
+        </AnimatePresence>
       </div>
 
       <ProgressModal photo={active} onClose={() => setActive(null)} />
